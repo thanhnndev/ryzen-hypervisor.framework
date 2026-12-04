@@ -146,7 +146,7 @@ enum {
      * Since 0.7.23: reclaim of cold lazy guest RAM (kext/Source/Vm.cpp). value = kRHVHvGetValue only reads. Output: state[0] = the value
      * now, state[1] = 1 when reclaim is on. Takes effect at the next scan; nothing needs a reboot or a VM restart.
      */
-    kRHVHvReclaim       = 9,  /* 0/1: off (default) / on */
+    kRHVHvReclaim       = 9,  /* 0/1: off / on (default since 0.7.29; boot-arg rhv_reclaim=0: off) */
     kRHVHvReclaimPeriod = 10, /* ms between scans, 1000..600000 (default 10000) */
     kRHVHvReclaimCold   = 11, /* scans without a guest access before a chunk is unwired, 1..63 (default 6) */
     kRHVHvReclaimBatch  = 12, /* MiB unwired at most per scan per VM, 2..16384 (default 256) */

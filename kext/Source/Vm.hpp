@@ -39,7 +39,7 @@ struct GuestGprs {
 };
 
 /*
- * Reclaim of cold lazy guest RAM (0.7.23, off by default). One thread call scans every VM's lazy chunks each period: it clears
+ * Reclaim of cold lazy guest RAM (0.7.23; on from boot since 0.7.29, boot-arg rhv_reclaim=0 keeps it off). One thread call scans every VM's lazy chunks each period: it clears
  * the NPT accessed bits, and a chunk that stays unaccessed for `cold` scans is unmapped and unwired (the guest's next touch wires it
  * again through faultIn). Unwired pages stay resident until the host needs the memory. Set at run time through kRHVHvReclaim*.
  */

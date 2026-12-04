@@ -10,7 +10,7 @@
 
 #define super IOService
 
-#define RHV_VERSION "0.7.28"
+#define RHV_VERSION "0.7.29"
 
 OSDefineMetaClassAndStructors(com_overlorddev_RyzenHV, IOService)
 
@@ -144,6 +144,14 @@ bool com_overlorddev_RyzenHV::start(IOService *provider)
         }
     }
     rhv::hv::start(this);        /* front end A, only with boot-arg rhv_hv=1 */
+    /* 0.7.29: reclaim of cold lazy guest RAM is on from boot (period 10 s, cold after 6 scans, 256 MiB per scan). rhv_reclaim=0 keeps
+     * it off until `rhv-info hv reclaim 1`; the run-time switch works as before in both cases. */
+    uint32_t reclaimArg = 1;
+    bootArgValue("rhv_reclaim", &reclaimArg);
+    if (reclaimArg)
+        rhv::reclaim::set(kRHVHvReclaim, 1);
+    else
+        RHV_INFO("reclaim of cold guest RAM: off (boot-arg rhv_reclaim=0)");
     return true;
 }
 
